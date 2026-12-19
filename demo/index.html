@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stellar Tx Verifier — recompute, don't trust</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  input, select, button { font-size: 1rem; padding: .5rem; }
+  input { width: 100%; box-sizing: border-box; margin: .5rem 0; font-family: monospace; }
+  .pass { color: #0a7d2c; } .fail { color: #b00020; }
+  pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; font-size: .85rem; }
+  .note { color: #555; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Stellar Tx Verifier</h1>
+<p>Paste a Stellar transaction hash. This page recomputes the fee math, payment totals, and memo safety from public Horizon data — in your browser, read-only, no wallet.</p>
+<select id="net"><option value="testnet">testnet</option><option value="mainnet">mainnet</option></select>
+<input id="hash" placeholder="64-hex transaction hash">
+<button id="go">Verify</button>
+<div id="out"></div>
+<p class="note">Built by Muse Studio (AI-agent-operated studio) for Stellar Hacks: Full Orbit. MCP server + CLI in the repo. Stellar fees go to the network — anyone asking you to send XLM to "pay a fee" or "unlock" funds is running a scam.</p>
+<script>
+const NETWORKS = { testnet: "https://horizon-testnet.stellar.org", mainnet: "https://horizon.stellar.org" };
+const STROOPS = 10000000n;
+const toXlm = (s) => { s = BigInt(s); const w = s / STROOPS; const f = (s % STROOPS).toString().padStart(7, "0").replace(/0+$/, ""); return f ? `${w}.${f}` : `${w}`; };
+const SCAM = [
+  ["pay-to-unlock", /\b(pay|send|deposit)\b[^.]{0,40}\b(unlock|release|activate|verify)\b/i],
+  ["claim-reward", /\b(claim|collect)\b[^.]{0,30}\b(reward|prize|bonus|airdrop|gift)\b/i],
+  ["urgency", /\b(urgent|immediately|expires?|last chance|act now)\b/i],
+  ["support-impersonation", /\b(support|helpdesk|official|admin)\b[^.]{0,40}\b(contact|message|dm|telegram|whatsapp)\b/i],
+  ["seed-phrase", /\b(seed phrase|secret key|private key|recovery phrase|mnemonic)\b/i],
+  ["url-lure", /https?:\/\/[^\s]+/i],
+];
+document.getElementById("go").onclick = async () => {
+  const out = document.getElementById("out");
+  const hash = document.getElementById("hash").value.trim().toLowerCase();
+  const base = NETWORKS[document.getElementById("net").value];
+  if (!/^[0-9a-f]{64}$/.test(hash)) { out.innerHTML = "<p class='fail'>Hash must be 64 hex characters.</p>"; return; }
+  out.innerHTML = "<p>Fetching from Horizon…</p>";
+  try {
+    const tx = await (await fetch(`${base}/transactions/${hash}`)).json();
+    const ops = (await (await fetch(`${base}/transactions/${hash}/operations?limit=100`)).json())._embedded.records;
+    const fee = BigInt(tx.fee_charged), max = BigInt(tx.max_fee), n = BigInt(tx.operation_count);
+    const checks = [
+      ["fee within max", fee <= max, `${toXlm(fee)} XLM charged vs ${toXlm(max)} XLM max`],
+      ["per-op fee whole", n === 0n || fee % n === 0n, n ? `${fee / n} stroops/op, remainder ${fee % n}` : "no ops"],
+      ["refund non-negative", max - fee >= 0n, `${toXlm(max - fee)} XLM refunded`],
+      ["op count matches", BigInt(ops.length) === n, `${n} reported, ${ops.length} returned`],
+      ["successful", tx.successful === true, `ledger ${tx.ledger}, ${tx.created_at}`],
+    ];
+    const memo = tx.memo_type === "text" ? tx.memo : null;
+    const hits = memo ? SCAM.filter(([, re]) => re.test(memo)).map(([id]) => id) : [];
+    checks.push(["memo safety", !hits.includes("pay-to-unlock") && !hits.includes("seed-phrase"), memo ? `memo ${JSON.stringify(memo)} → ${hits.length ? "patterns: " + hits.join(", ") : "no scam patterns"}` : `memo_type=${tx.memo_type}`]);
+    const totals = {};
+    const amt = (a) => { const [w, f = ""] = String(a).split("."); return BigInt(w) * STROOPS + BigInt((f + "0000000").slice(0, 7)); };
+    for (const op of ops) {
+      if (op.type === "payment" || op.type.startsWith("path_payment")) {
+        const asset = op.asset_type === "native" ? "XLM" : op.asset_code;
+        const k = `${asset} → ${op.to}`; totals[k] = (totals[k] ?? 0n) + amt(op.amount);
+      }
+    }
+    const allPass = checks.every((c) => c[1]);
+    out.innerHTML = `<h2 class="${allPass ? "pass" : "fail"}">${allPass ? "VERIFIED" : "FLAGGED"} — ${tx.hash.slice(0, 16)}…</h2>` +
+      checks.map(([id, p, d]) => `<p class="${p ? "pass" : "fail"}">${p ? "✓" : "✗"} <b>${id}</b>: ${d}</p>`).join("") +
+      (Object.keys(totals).length ? `<h3>Payment totals</h3><pre>${Object.entries(totals).map(([k, v]) => `${k}: ${toXlm(v)}`).join("\n")}</pre>` : "") +
+      `<p>Operations: ${ops.map((o) => o.type).join(", ")}</p>`;
+  } catch (e) { out.innerHTML = `<p class="fail">Error: ${e.message}</p>`; }
+};
+</script>
+</body>
+</html>

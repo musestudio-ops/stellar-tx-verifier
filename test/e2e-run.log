@@ -1,0 +1,10 @@
+[1] fetched 5 recent testnet transactions
+[2] 2cacf553579a... fee=0.003248 XLM ops=1 types=[invoke_host_function] feeChecksPass=true verdict=VERIFIED — all recomputed checks pass
+[2] 1b1caa0ee62f... fee=0.1735422 XLM ops=1 types=[invoke_host_function] feeChecksPass=true verdict=VERIFIED — all recomputed checks pass
+[2] a4cacdf4435c... fee=0.0012683 XLM ops=1 types=[invoke_host_function] feeChecksPass=true verdict=VERIFIED — all recomputed checks pass
+[2] 3e675b3c902b... fee=0.0010484 XLM ops=1 types=[invoke_host_function] feeChecksPass=true verdict=VERIFIED — all recomputed checks pass
+[2] c60320ef3fe5... fee=0.000463 XLM ops=1 types=[invoke_host_function] feeChecksPass=true verdict=VERIFIED — all recomputed checks pass
+[3] fee explanation: This transaction paid 0.003248 XLM in network fees for 1 operation(s) (32480 stroops per operation). The sender authorized up to 0.0080516 XLM; the unused 0.0048036 XLM was automatically refunded. Stellar fees go to the network, never to a person or a 'support' account — anyone asking you to send XLM to 'pay a fee' or 'unlock' funds is running a scam.
+[4] scam memo scan: risk=high patterns=[pay-to-unlock,urgency,support-impersonation]
+[5] benign memo scan: risk=none
+[6] PASS — evidence written to test/test-record.json

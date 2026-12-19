@@ -1,0 +1,277 @@
+{
+  "test": "stellar-tx-verifier e2e (live testnet Horizon)",
+  "runAtUtc": "2026-12-19T23:05:38.726Z",
+  "transactionsVerified": [
+    {
+      "hash": "2cacf553579a166b9951f2fdaf0e80c75f0e67fd68747530e1a011b6c8f7b9c9",
+      "fee": {
+        "chargedStroops": "32480",
+        "chargedXlm": "0.003248",
+        "maxFeeStroops": "80516",
+        "refundedStroops": "48036",
+        "operationCount": 1
+      },
+      "operationTypes": [
+        "invoke_host_function"
+      ],
+      "paymentTotals": [],
+      "checks": [
+        {
+          "id": "fee-within-max",
+          "pass": true,
+          "detail": "fee_charged 32480 stroops (0.003248 XLM) vs max_fee 80516 stroops"
+        },
+        {
+          "id": "fee-per-op-whole",
+          "pass": true,
+          "detail": "fee_charged / operation_count = 32480 stroops per op, remainder 0 (Stellar charges a whole per-op base fee)"
+        },
+        {
+          "id": "fee-refund-nonnegative",
+          "pass": true,
+          "detail": "unused fee refunded to source: 48036 stroops (0.0048036 XLM)"
+        },
+        {
+          "id": "op-count-matches",
+          "pass": true,
+          "detail": "transaction reports 1 operations; operations endpoint returned 1"
+        },
+        {
+          "id": "memo-safety",
+          "pass": true,
+          "detail": "memo_type=none, no text memo to scan"
+        },
+        {
+          "id": "tx-successful",
+          "pass": true,
+          "detail": "successful=true, ledger=6339575, created_at=2026-12-19T23:05:31Z"
+        }
+      ],
+      "verdict": "VERIFIED — all recomputed checks pass",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/2cacf553579a166b9951f2fdaf0e80c75f0e67fd68747530e1a011b6c8f7b9c9"
+    },
+    {
+      "hash": "1b1caa0ee62ff88d5db2d2f899ba9101badbcb329f7d044a3c4ea194d4f9f42b",
+      "fee": {
+        "chargedStroops": "1735422",
+        "chargedXlm": "0.1735422",
+        "maxFeeStroops": "1999775",
+        "refundedStroops": "264353",
+        "operationCount": 1
+      },
+      "operationTypes": [
+        "invoke_host_function"
+      ],
+      "paymentTotals": [],
+      "checks": [
+        {
+          "id": "fee-within-max",
+          "pass": true,
+          "detail": "fee_charged 1735422 stroops (0.1735422 XLM) vs max_fee 1999775 stroops"
+        },
+        {
+          "id": "fee-per-op-whole",
+          "pass": true,
+          "detail": "fee_charged / operation_count = 1735422 stroops per op, remainder 0 (Stellar charges a whole per-op base fee)"
+        },
+        {
+          "id": "fee-refund-nonnegative",
+          "pass": true,
+          "detail": "unused fee refunded to source: 264353 stroops (0.0264353 XLM)"
+        },
+        {
+          "id": "op-count-matches",
+          "pass": true,
+          "detail": "transaction reports 1 operations; operations endpoint returned 1"
+        },
+        {
+          "id": "memo-safety",
+          "pass": true,
+          "detail": "memo_type=none, no text memo to scan"
+        },
+        {
+          "id": "tx-successful",
+          "pass": true,
+          "detail": "successful=true, ledger=6339575, created_at=2026-12-19T23:05:31Z"
+        }
+      ],
+      "verdict": "VERIFIED — all recomputed checks pass",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/1b1caa0ee62ff88d5db2d2f899ba9101badbcb329f7d044a3c4ea194d4f9f42b"
+    },
+    {
+      "hash": "a4cacdf4435c6cbae51c9770ae8dd5dc0887378d3bd9982bb92fcaaea976afb5",
+      "fee": {
+        "chargedStroops": "12683",
+        "chargedXlm": "0.0012683",
+        "maxFeeStroops": "44672",
+        "refundedStroops": "31989",
+        "operationCount": 1
+      },
+      "operationTypes": [
+        "invoke_host_function"
+      ],
+      "paymentTotals": [],
+      "checks": [
+        {
+          "id": "fee-within-max",
+          "pass": true,
+          "detail": "fee_charged 12683 stroops (0.0012683 XLM) vs max_fee 44672 stroops"
+        },
+        {
+          "id": "fee-per-op-whole",
+          "pass": true,
+          "detail": "fee_charged / operation_count = 12683 stroops per op, remainder 0 (Stellar charges a whole per-op base fee)"
+        },
+        {
+          "id": "fee-refund-nonnegative",
+          "pass": true,
+          "detail": "unused fee refunded to source: 31989 stroops (0.0031989 XLM)"
+        },
+        {
+          "id": "op-count-matches",
+          "pass": true,
+          "detail": "transaction reports 1 operations; operations endpoint returned 1"
+        },
+        {
+          "id": "memo-safety",
+          "pass": true,
+          "detail": "memo_type=none, no text memo to scan"
+        },
+        {
+          "id": "tx-successful",
+          "pass": true,
+          "detail": "successful=true, ledger=6339575, created_at=2026-12-19T23:05:31Z"
+        }
+      ],
+      "verdict": "VERIFIED — all recomputed checks pass",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/a4cacdf4435c6cbae51c9770ae8dd5dc0887378d3bd9982bb92fcaaea976afb5"
+    },
+    {
+      "hash": "3e675b3c902b702c0a6f96fd93707423cde63c71c7219b3074bf87d483136b8c",
+      "fee": {
+        "chargedStroops": "10484",
+        "chargedXlm": "0.0010484",
+        "maxFeeStroops": "15452",
+        "refundedStroops": "4968",
+        "operationCount": 1
+      },
+      "operationTypes": [
+        "invoke_host_function"
+      ],
+      "paymentTotals": [],
+      "checks": [
+        {
+          "id": "fee-within-max",
+          "pass": true,
+          "detail": "fee_charged 10484 stroops (0.0010484 XLM) vs max_fee 15452 stroops"
+        },
+        {
+          "id": "fee-per-op-whole",
+          "pass": true,
+          "detail": "fee_charged / operation_count = 10484 stroops per op, remainder 0 (Stellar charges a whole per-op base fee)"
+        },
+        {
+          "id": "fee-refund-nonnegative",
+          "pass": true,
+          "detail": "unused fee refunded to source: 4968 stroops (0.0004968 XLM)"
+        },
+        {
+          "id": "op-count-matches",
+          "pass": true,
+          "detail": "transaction reports 1 operations; operations endpoint returned 1"
+        },
+        {
+          "id": "memo-safety",
+          "pass": true,
+          "detail": "memo_type=none, no text memo to scan"
+        },
+        {
+          "id": "tx-successful",
+          "pass": true,
+          "detail": "successful=true, ledger=6339575, created_at=2026-12-19T23:05:31Z"
+        }
+      ],
+      "verdict": "VERIFIED — all recomputed checks pass",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/3e675b3c902b702c0a6f96fd93707423cde63c71c7219b3074bf87d483136b8c"
+    },
+    {
+      "hash": "c60320ef3fe5868e43a2a8430dbb0d88fa9337496bd639e892c7cc458431a352",
+      "fee": {
+        "chargedStroops": "4630",
+        "chargedXlm": "0.000463",
+        "maxFeeStroops": "509416",
+        "refundedStroops": "504786",
+        "operationCount": 1
+      },
+      "operationTypes": [
+        "invoke_host_function"
+      ],
+      "paymentTotals": [],
+      "checks": [
+        {
+          "id": "fee-within-max",
+          "pass": true,
+          "detail": "fee_charged 4630 stroops (0.000463 XLM) vs max_fee 509416 stroops"
+        },
+        {
+          "id": "fee-per-op-whole",
+          "pass": true,
+          "detail": "fee_charged / operation_count = 4630 stroops per op, remainder 0 (Stellar charges a whole per-op base fee)"
+        },
+        {
+          "id": "fee-refund-nonnegative",
+          "pass": true,
+          "detail": "unused fee refunded to source: 504786 stroops (0.0504786 XLM)"
+        },
+        {
+          "id": "op-count-matches",
+          "pass": true,
+          "detail": "transaction reports 1 operations; operations endpoint returned 1"
+        },
+        {
+          "id": "memo-safety",
+          "pass": true,
+          "detail": "memo_type=none, no text memo to scan"
+        },
+        {
+          "id": "tx-successful",
+          "pass": true,
+          "detail": "successful=true, ledger=6339575, created_at=2026-12-19T23:05:31Z"
+        }
+      ],
+      "verdict": "VERIFIED — all recomputed checks pass",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/c60320ef3fe5868e43a2a8430dbb0d88fa9337496bd639e892c7cc458431a352"
+    }
+  ],
+  "feeExplanationSample": "This transaction paid 0.003248 XLM in network fees for 1 operation(s) (32480 stroops per operation). The sender authorized up to 0.0080516 XLM; the unused 0.0048036 XLM was automatically refunded. Stellar fees go to the network, never to a person or a 'support' account — anyone asking you to send XLM to 'pay a fee' or 'unlock' funds is running a scam.",
+  "memoScans": {
+    "scam": {
+      "risk": "high",
+      "findings": [
+        {
+          "pattern": "pay-to-unlock",
+          "why": "asks for a payment to unlock/release something — Stellar never requires a fee payment to unlock funds"
+        },
+        {
+          "pattern": "urgency",
+          "why": "artificial urgency pressures the reader to act before checking"
+        },
+        {
+          "pattern": "support-impersonation",
+          "why": "directs the reader to an off-platform 'support' contact — Stellar support never DMs first"
+        }
+      ]
+    },
+    "benign": {
+      "risk": "none",
+      "findings": []
+    }
+  },
+  "assertions": [
+    "fee math (within-max, per-op wholeness, refund) and op-count checks pass on 5 real testnet transactions",
+    "fee explanation contains the recomputed charged amount",
+    "synthetic fee-scam memo scores high risk with pay-to-unlock pattern",
+    "benign invoice memo scores no risk"
+  ],
+  "result": "PASS"
+}
